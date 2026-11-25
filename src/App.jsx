@@ -3,6 +3,10 @@ import AddTask from "./components/AddTask.jsx";
 import useLocalStore from "./hooks/useLocalStorage.js";
 import AllTask from "./components/AllTask.jsx";
 import Header from "./components/Header.jsx";
+import {
+    ArrangeDataIntoBtm,
+    ArrangeDataIntoTop,
+} from "./helper/ArrangeData.js";
 
 function App() {
     const [onAddTask, setOnAddTask] = useLocalStore("task", []);
@@ -19,17 +23,26 @@ function App() {
 
     const getCompletedValue = (id) => {
         const allTask = [...onAddTask];
+        let target = null;
 
-        const newTask = allTask.map((task) => {
+        let newTask = allTask.map((task) => {
             if (task.id === id) {
                 const newObj = { ...task, isCompleted: !task.isCompleted };
 
+                target = newObj;
                 return newObj;
             } else {
                 return task;
             }
         });
 
+        if (target.isCompleted) {
+            newTask = ArrangeDataIntoBtm(allTask, target);
+        } else {
+            newTask = ArrangeDataIntoTop(allTask, target);
+        }
+
+        console.log(newTask);
         setOnAddTask(newTask);
     };
 
