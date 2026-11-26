@@ -3,6 +3,7 @@ import AddTask from "./components/AddTask.jsx";
 import useLocalStore from "./hooks/useLocalStorage.js";
 import AllTask from "./components/AllTask.jsx";
 import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
 import {
     ArrangeDataIntoBtm,
     ArrangeDataIntoTop,
@@ -36,6 +37,8 @@ function App() {
             }
         });
 
+        if (!target) return;
+
         if (target.isCompleted) {
             newTask = ArrangeDataIntoBtm(allTask, target);
         } else {
@@ -46,11 +49,15 @@ function App() {
         setOnAddTask(newTask);
     };
 
-    console.log(onAddTask);
+    const completedTask = onAddTask.filter((task) => task.isCompleted === true);
+    const pendingTask = onAddTask.filter((task) => task.isCompleted === false);
+
+    const completedCount = completedTask.length;
+    const pendingCount = pendingTask.length;
 
     return (
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 py-10 sm:py-16 px-4 transition-colors duration-200">
-            <div className="max-w-xl mx-auto">
+        <div className="min-h-screen w-full flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pt-10 sm:pt-16 px-4 transition-colors duration-200">
+            <div className="flex-1 flex flex-col w-full max-w-xl mx-auto">
                 {/* Header */}
                 <Header />
 
@@ -67,9 +74,15 @@ function App() {
                         />
                     </div>
                 </main>
+
+                <Footer
+                    pendingCount={pendingCount}
+                    completedCount={completedCount}
+                />
             </div>
         </div>
     );
 }
 
 export default App;
+
