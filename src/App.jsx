@@ -53,7 +53,7 @@ function App() {
     const getStarValue = (id) => {
         const newTask = onAddTask.map((task) => {
             if (task.id == id) {
-                return {...task, isStarred: !isStarred };
+                return { ...task, isStarred: !task.isStarred };
             }
 
             return task;
@@ -99,3 +99,4 @@ function App() {
 }
 
 export default App;
+
