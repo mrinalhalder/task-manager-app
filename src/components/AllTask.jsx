@@ -1,8 +1,7 @@
 import React from 'react';
 
-const AllTask = ({ taskList, getID }) => {
-    if (taskList.length === 0 || !Array.isArray(taskList)) return;
-    // const [isComplet, setComplet] = useState(false);
+const AllTask = ({ taskList, getID, getStarID }) => {
+    if (!Array.isArray(taskList) || taskList.length === 0) return null;
 
     return (
         <>
@@ -30,14 +29,25 @@ const AllTask = ({ taskList, getID }) => {
                                     </label>
                                 </div>
                                 <div className="flex items-center gap-1.5 shrink-0">
+                                    <span
+                                        onClick={() => getStarID(task.id)}
+                                        className={`text-base leading-none cursor-pointer select-none transition-colors ${
+                                            task.isStarred
+                                                ? "text-amber-400"
+                                                : "text-zinc-400 hover:text-amber-400"
+                                        }`}
+                                    >
+                                        {task.isStarred ? "★" : "☆"}
+                                    </span>
+
                                     <button
-                                        type="submit"
+                                        type="button"
                                         className="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 transition cursor-pointer"
                                     >
                                         Edit
                                     </button>
                                     <button
-                                        type="submit"
+                                        type=""
                                         className="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 transition cursor-pointer"
                                     >
                                         Delete

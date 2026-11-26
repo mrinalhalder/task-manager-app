@@ -1,14 +1,7 @@
-import React from 'react';
+import React from "react";
 
 const Header = () => {
-    const navItems = [
-        "All",
-        "Pending",
-        "Complete",
-        "Star",
-        "Search",
-        "Make Notes",
-    ];
+    const navItems = ["All", "Pending", "Complete", "Star", "Search", "Notes"];
 
     return (
         <header className="text-center mb-8">

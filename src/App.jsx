@@ -17,6 +17,7 @@ function App() {
             id: Date.now(),
             title,
             isCompleted: false,
+            isStarred: false,
         };
 
         setOnAddTask((prev) => [...prev, newTask]);
@@ -49,6 +50,18 @@ function App() {
         setOnAddTask(newTask);
     };
 
+    const getStarValue = (id) => {
+        const newTask = onAddTask.map((task) => {
+            if (task.id == id) {
+                return {...task, isStarred: !isStarred };
+            }
+
+            return task;
+        });
+
+        setOnAddTask(newTask);
+    };
+
     const completedTask = onAddTask.filter((task) => task.isCompleted === true);
     const pendingTask = onAddTask.filter((task) => task.isCompleted === false);
 
@@ -71,6 +84,7 @@ function App() {
                         <AllTask
                             taskList={onAddTask}
                             getID={getCompletedValue}
+                            getStarID={getStarValue}
                         />
                     </div>
                 </main>
@@ -85,4 +99,3 @@ function App() {
 }
 
 export default App;
-
