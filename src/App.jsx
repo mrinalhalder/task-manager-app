@@ -1,65 +1,28 @@
 import React from 'react';
 import AddTask from "./components/AddTask.jsx";
-import useLocalStore from "./hooks/useLocalStorage.js";
+import useLocalStore from "./hookgetCompletedValue.js";
 import AllTask from "./components/AllTask.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
-import {
-    ArrangeDataIntoBtm,
-    ArrangeDataIntoTop,
-} from "./helper/ArrangeData.js";
+import addNewTask from "./helper/addNewTask.js";
+import { getCompletedValue, getStarValue } from "./helper/taskAction.js";
 
 function App() {
     const [onAddTask, setOnAddTask] = useLocalStore("task", []);
 
-    const addTask = (title) => {
-        const newTask = {
-            id: Date.now(),
-            title,
-            isCompleted: false,
-            isStarred: false,
-        };
-
+    const addTask = function (id) {
+        const newTask = addNewTask(id);
         setOnAddTask((prev) => [...prev, newTask]);
     };
 
-    const getCompletedValue = (id) => {
-        const allTask = [...onAddTask];
-        let target = null;
-
-        let newTask = allTask.map((task) => {
-            if (task.id === id) {
-                const newObj = { ...task, isCompleted: !task.isCompleted };
-
-                target = newObj;
-                return newObj;
-            } else {
-                return task;
-            }
-        });
-
-        if (!target) return;
-
-        if (target.isCompleted) {
-            newTask = ArrangeDataIntoBtm(allTask, target);
-        } else {
-            newTask = ArrangeDataIntoTop(allTask, target);
-        }
-
-        console.log(newTask);
-        setOnAddTask(newTask);
+    const handleToggleComplete = function (id) {
+        const newTasks = getStarValue(id);
+        setOnAddTask(newTasks);
     };
 
-    const getStarValue = (id) => {
-        const newTask = onAddTask.map((task) => {
-            if (task.id == id) {
-                return { ...task, isStarred: !task.isStarred };
-            }
-
-            return task;
-        });
-
-        setOnAddTask(newTask);
+    const handleStarActive = function (id) {
+        const newTasks = getCompletedValue(id);
+        setOnAddTask(newTasks);
     };
 
     const completedTask = onAddTask.filter((task) => task.isCompleted === true);
@@ -71,7 +34,6 @@ function App() {
     return (
         <div className="min-h-screen w-full flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pt-10 sm:pt-16 px-4 transition-colors duration-200">
             <div className="flex-1 flex flex-col w-full max-w-xl mx-auto">
-                {/* Header */}
                 <Header />
 
                 {/* Task Input */}
@@ -83,8 +45,8 @@ function App() {
                         {/* Your TaskList component will go here */}
                         <AllTask
                             taskList={onAddTask}
-                            getID={getCompletedValue}
-                            getStarID={getStarValue}
+                            getID={handleToggleComplete}
+                            getStarID={handleStarActive}
                         />
                     </div>
                 </main>
@@ -99,4 +61,3 @@ function App() {
 }
 
 export default App;
-
