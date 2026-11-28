@@ -1,6 +1,6 @@
 import React from 'react';
 
-const AllTask = ({ taskList, getID, getStarID }) => {
+const AllTask = ({ taskList, getID, getStarID, getDeleteID }) => {
     if (!Array.isArray(taskList) || taskList.length === 0) return null;
 
     return (
@@ -49,6 +49,7 @@ const AllTask = ({ taskList, getID, getStarID }) => {
                                     <button
                                         type=""
                                         className="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60 transition cursor-pointer"
+                                        onClick={() => getDeleteID(task.id)}
                                     >
                                         Delete
                                     </button>

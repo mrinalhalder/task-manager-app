@@ -1,11 +1,15 @@
 import React from 'react';
 import AddTask from "./components/AddTask.jsx";
-import useLocalStore from "./hookgetCompletedValue.js";
+import useLocalStore from "./hooks/useLocalStorage.js";
 import AllTask from "./components/AllTask.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import addNewTask from "./helper/addNewTask.js";
-import { getCompletedValue, getStarValue } from "./helper/taskAction.js";
+import {
+    getCompletedValue,
+    getStarValue,
+    getDeletedValue,
+} from "./helper/taskActions.js";
 
 function App() {
     const [onAddTask, setOnAddTask] = useLocalStore("task", []);
@@ -16,12 +20,17 @@ function App() {
     };
 
     const handleToggleComplete = function (id) {
-        const newTasks = getStarValue(id);
+        const newTasks = getCompletedValue(id, onAddTask);
         setOnAddTask(newTasks);
     };
 
     const handleStarActive = function (id) {
-        const newTasks = getCompletedValue(id);
+        const newTasks = getStarValue(id, onAddTask);
+        setOnAddTask(newTasks);
+    };
+
+    const halderDeletedTask = function (id) {
+        const newTasks = getDeletedValue(id, onAddTask);
         setOnAddTask(newTasks);
     };
 
@@ -47,6 +56,7 @@ function App() {
                             taskList={onAddTask}
                             getID={handleToggleComplete}
                             getStarID={handleStarActive}
+                            getDeleteID={halderDeletedTask}
                         />
                     </div>
                 </main>

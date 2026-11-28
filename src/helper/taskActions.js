@@ -1,13 +1,9 @@
-import {
-    ArrangeDataIntoBtm,
-    ArrangeDataIntoTop,
-} from "./helper/ArrangeData.js";
+import { ArrangeDataIntoBtm, ArrangeDataIntoTop } from "./ArrangeData.js";
 
-export function getCompletedValue(id) {
-    const allTask = [...onAddTask];
+export function getCompletedValue(id, allTasks) {
     let target = null;
 
-    let newTask = allTask.map((task) => {
+    let newTask = allTasks.map((task) => {
         if (task.id === id) {
             const newObj = { ...task, isCompleted: !task.isCompleted };
 
@@ -21,23 +17,27 @@ export function getCompletedValue(id) {
     if (!target) return;
 
     if (target.isCompleted) {
-        newTask = ArrangeDataIntoBtm(allTask, target);
+        newTask = ArrangeDataIntoBtm(allTasks, target);
     } else {
-        newTask = ArrangeDataIntoTop(allTask, target);
+        newTask = ArrangeDataIntoTop(allTasks, target);
     }
 
     return newTask;
 }
 
-export function getStarValue(id) {
-    const newTask = onAddTask.map((task) => {
-        if (task.id == id) {
+export function getStarValue(id, allTasks) {
+    const newTask = allTasks.map((task) => {
+        if (task.id === id) {
             return { ...task, isStarred: !task.isStarred };
         }
 
         return task;
     });
 
-    setOnAddTask(newTask);
+    return newTask;
 }
 
+export function getDeletedValue(id, allTasks) {
+    const newTasks = allTasks.filter((item) => item.id !== id);
+    return newTasks;
+}
