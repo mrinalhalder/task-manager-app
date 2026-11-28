@@ -34,6 +34,18 @@ function App() {
         setOnAddTask(newTasks);
     };
 
+    const handelEditTask = function (id, newTitle) {
+        const newTasks = onAddTask.map((task) => {
+            if (task.id === id && task.title.trim().length !== 0) {
+                task.title = newTitle.trim();
+            }
+
+            return task;
+        });
+
+        setOnAddTask(newTasks);
+    };
+
     const completedTask = onAddTask.filter((task) => task.isCompleted === true);
     const pendingTask = onAddTask.filter((task) => task.isCompleted === false);
 
@@ -57,6 +69,7 @@ function App() {
                             getID={handleToggleComplete}
                             getStarID={handleStarActive}
                             getDeleteID={halderDeletedTask}
+                            getEditDetails={handelEditTask}
                         />
                     </div>
                 </main>
