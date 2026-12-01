@@ -1,15 +1,21 @@
 import React from 'react';
-import AddTask from "./components/AddTask.jsx";
 import useLocalStore from "./hooks/useLocalStorage.js";
-import AllTask from "./components/AllTask.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
+import NavBar from "./components/NavBar.jsx";
 import addNewTask from "./helper/addNewTask.js";
+import { Route, Routes } from 'react-router-dom';
 import {
     getCompletedValue,
     getStarValue,
     getDeletedValue,
 } from "./helper/taskActions.js";
+import HomePage from "./pages/HomePage.jsx";
+import StarredPage from "./pages/StarredPage.jsx";
+import CompletedPage from "./pages/CompletedPage.jsx";
+import PendingPage from "./pages/PendingPage.jsx";
+import SearchPage from "./pages/SearchPage.jsx";
+import NotePage from "./pages/NotePage.jsx";
 
 function App() {
     const [onAddTask, setOnAddTask] = useLocalStore("task", []);
@@ -34,7 +40,7 @@ function App() {
         setOnAddTask(newTasks);
     };
 
-    const handelEditTask = function (id, newTitle) {
+    const handleEditDetails = function (id, newTitle) {
         const newTasks = onAddTask.map((task) => {
             if (task.id === id && task.title.trim().length !== 0) {
                 task.title = newTitle.trim();
@@ -56,22 +62,90 @@ function App() {
         <div className="min-h-screen w-full flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pt-10 sm:pt-16 px-4 transition-colors duration-200">
             <div className="flex-1 flex flex-col w-full max-w-xl mx-auto">
                 <Header />
+                <NavBar />
 
-                {/* Task Input */}
-                <main className="space-y-6">
-                    <AddTask onAddTask={addTask} />
-
-                    {/* Task List Area (Ready for your tasks) */}
-                    <div className="pt-2">
-                        {/* Your TaskList component will go here */}
-                        <AllTask
-                            taskList={onAddTask}
-                            getID={handleToggleComplete}
-                            getStarID={handleStarActive}
-                            getDeleteID={halderDeletedTask}
-                            getEditDetails={handelEditTask}
+                <main className="space-y-6 pt-4">
+                    <Routes>
+                        <Route
+                            path="/"
+                            element={
+                                <HomePage
+                                    taskList={onAddTask}
+                                    onAddTask={addTask}
+                                    getID={handleToggleComplete}
+                                    getStarID={handleStarActive}
+                                    getDeleteID={halderDeletedTask}
+                                    getEditDetails={handleEditDetails}
+                                />
+                            }
                         />
-                    </div>
+                        <Route
+                            path="/starred"
+                            element={
+                                <StarredPage
+                                    taskList={onAddTask.filter(
+                                        (task) => task.isStarred,
+                                    )}
+                                    getID={handleToggleComplete}
+                                    getStarID={handleStarActive}
+                                    getDeleteID={halderDeletedTask}
+                                    getEditDetails={handleEditDetails}
+                                />
+                            }
+                        />
+                        <Route
+                            path="/pending"
+                            element={
+                                <PendingPage
+                                    taskList={onAddTask.filter(
+                                        (task) => !task.isCompleted,
+                                    )}
+                                    getID={handleToggleComplete}
+                                    getStarID={handleStarActive}
+                                    getDeleteID={halderDeletedTask}
+                                    getEditDetails={handleEditDetails}
+                                />
+                            }
+                        />
+                        <Route
+                            path="/completed"
+                            element={
+                                <CompletedPage
+                                    taskList={onAddTask.filter(
+                                        (task) => task.isCompleted,
+                                    )}
+                                    getID={handleToggleComplete}
+                                    getStarID={handleStarActive}
+                                    getDeleteID={halderDeletedTask}
+                                    getEditDetails={handleEditDetails}
+                                />
+                            }
+                        />
+                        <Route
+                            path="/search"
+                            element={
+                                <SearchPage
+                                    taskList={onAddTask}
+                                    getID={handleToggleComplete}
+                                    getStarID={handleStarActive}
+                                    getDeleteID={halderDeletedTask}
+                                    getEditDetails={handleEditDetails}
+                                />
+                            }
+                        />
+                        <Route
+                            path="/note"
+                            element={
+                                <NotePage
+                                    taskList={onAddTask}
+                                    getID={handleToggleComplete}
+                                    getStarID={handleStarActive}
+                                    getDeleteID={halderDeletedTask}
+                                    getEditDetails={handleEditDetails}
+                                />
+                            }
+                        />
+                    </Routes>
                 </main>
 
                 <Footer
