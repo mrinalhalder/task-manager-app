@@ -8,6 +8,7 @@ const NoteCard = ({
     isPinned,
     createdAt,
     onDeleteId,
+    onTogglePin,
 }) => {
     const [isDeleting, setIsDeleting] = useState(false);
 
@@ -35,8 +36,15 @@ const NoteCard = ({
                     <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
                         <button
                             type="button"
+                            onClick={() => (
+                                onTogglePin(id)
+                            )}
                             aria-label="Pin note"
-                            className="p-1.5 rounded-lg text-zinc-500 hover:text-amber-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                                isPinned
+                                    ? "bg-amber-100 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400"
+                                    : "text-zinc-500 hover:text-amber-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                            }`}
                         >
                             📌
                         </button>

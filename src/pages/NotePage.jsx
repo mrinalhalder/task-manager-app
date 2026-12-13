@@ -10,6 +10,9 @@ const NotesPage = () => {
     const [selectedCatagory, setSelectedCatagory] = useState("General");
     const [isPinned, setIsPinned] = useState(false);
 
+    const sortedNotes = [...notes].sort(
+                (a, b) => Number(b.isPinned) - Number(a.isPinned));
+
     const saveNotes = () => {
         const note = {
             id: Date.now(),
@@ -24,6 +27,13 @@ const NotesPage = () => {
     };
     const handelDeleteNote = (id) => {
         setNotes((prev) => prev.filter((note) => note.id !== id));
+    };
+    const handleTogglePin = (id) => {
+        setNotes((prev) =>
+            prev.map((note) =>
+                note.id === id ? { ...note, isPinned: !note.isPinned } : note,
+            ),
+        );
     };
 
     return (
@@ -126,7 +136,7 @@ const NotesPage = () => {
                 {/* Notes Grid (UI Only) */}
                 {notes.length !== 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {notes.map((note) => (
+                        {sortedNotes.map((note) => (
                             <NoteCard
                                 key={note.id}
                                 id={note.id}
@@ -136,6 +146,7 @@ const NotesPage = () => {
                                 isPinned={note.isPinned}
                                 createdAt={note.createdAt}
                                 onDeleteId={handelDeleteNote}
+                                onTogglePin={handleTogglePin}
                             />
                         ))}
                     </div>
