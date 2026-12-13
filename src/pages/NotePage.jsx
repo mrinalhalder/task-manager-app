@@ -9,11 +9,26 @@ const NotesPage = () => {
     const [content, setContent] = useState("");
     const [selectedCatagory, setSelectedCatagory] = useState("General");
     const [isPinned, setIsPinned] = useState(false);
+    const [editingId, setEditingId] = useState(null);
 
     const sortedNotes = [...notes].sort(
-                (a, b) => Number(b.isPinned) - Number(a.isPinned));
+        (a, b) => Number(b.isPinned) - Number(a.isPinned),
+    );
+
+    const resetComposer = () => {
+        setTitle("");
+        setContent("");
+        setSelectedCatagory("General");
+        setEditingId(null);
+        setIsFromOpen(false);
+    };
 
     const saveNotes = () => {
+        if (title.trim().length === 0 || content.trim().length === 0) {
+            alert("Please add title & content");
+            return;
+        }
+        
         const note = {
             id: Date.now(),
             title: title.trim(),
@@ -23,17 +38,48 @@ const NotesPage = () => {
             createdAt: new Date().toLocaleDateString(),
         };
 
-        setNotes((prev) => [note, ...prev]);
+        if (editingId !== null) {
+            setNotes((prev) =>
+                prev.map((note) => {
+                    return note.id === editingId
+                        ? {
+                              ...note,
+                              title: title.trim(),
+                              content: content.trim(),
+                              category: selectedCatagory,
+                          }
+                        : note;
+                }),
+            );
+            resetComposer();
+            setIsFromOpen(true);
+        } else {
+            setNotes((prev) => [note, ...prev]);
+            resetComposer();
+        }
     };
+
     const handelDeleteNote = (id) => {
         setNotes((prev) => prev.filter((note) => note.id !== id));
     };
+
     const handleTogglePin = (id) => {
         setNotes((prev) =>
             prev.map((note) =>
                 note.id === id ? { ...note, isPinned: !note.isPinned } : note,
             ),
         );
+    };
+
+    const handleEditNote = (id) => {
+        const targetNote = notes.find((note) => note.id === id);
+        if (!targetNote) return;
+
+        setTitle(targetNote.title);
+        setContent(targetNote.content);
+        setSelectedCatagory(targetNote.category);
+        setIsFromOpen(true);
+        setEditingId(id);
     };
 
     return (
@@ -54,7 +100,9 @@ const NotesPage = () => {
                         {/* New Note Button */}
                         <button
                             type="button"
-                            onClick={() => setIsFromOpen((prev) => !prev)}
+                            onClick={() => {
+                                setIsFromOpen((prev) => !prev);
+                            }}
                             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white shadow-sm transition-all duration-150 cursor-pointer"
                         >
                             <span>+ New Note</span>
@@ -67,12 +115,14 @@ const NotesPage = () => {
                     <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
                         <input
                             type="text"
+                            value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             placeholder="Note title..."
                             className="w-full bg-transparent text-base font-semibold text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none"
                         />
                         <textarea
                             rows={3}
+                            value={content}
                             onChange={(e) => setContent(e.target.value)}
                             placeholder="Write your note here..."
                             className="w-full bg-transparent text-sm text-zinc-700 dark:text-zinc-300 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 resize-none focus:outline-none"
@@ -116,7 +166,7 @@ const NotesPage = () => {
                             <div className="flex items-center gap-2">
                                 <button
                                     type="button"
-                                    onClick={() => setIsFromOpen(false)}
+                                    onClick={resetComposer}
                                     className="px-3.5 py-1.5 rounded-xl text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                                 >
                                     Cancel
@@ -144,9 +194,10 @@ const NotesPage = () => {
                                 content={note.content}
                                 category={note.category}
                                 isPinned={note.isPinned}
-                                createdAt={note.createdAt}
+                                editingId={editingId}                               createdAt={note.createdAt}
                                 onDeleteId={handelDeleteNote}
                                 onTogglePin={handleTogglePin}
+                                onEditId={handleEditNote}
                             />
                         ))}
                     </div>
@@ -167,3 +218,4 @@ const NotesPage = () => {
 };
 
 export default NotesPage;
+

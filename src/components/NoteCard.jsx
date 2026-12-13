@@ -6,11 +6,14 @@ const NoteCard = ({
     content,
     category,
     isPinned,
+    editingId,
     createdAt,
     onDeleteId,
     onTogglePin,
+    onEditId,
 }) => {
     const [isDeleting, setIsDeleting] = useState(false);
+    const isEditing = editingId === id;
 
     useEffect(
         function () {
@@ -36,9 +39,7 @@ const NoteCard = ({
                     <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
                         <button
                             type="button"
-                            onClick={() => (
-                                onTogglePin(id)
-                            )}
+                            onClick={() => onTogglePin(id)}
                             aria-label="Pin note"
                             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                                 isPinned
@@ -50,8 +51,15 @@ const NoteCard = ({
                         </button>
                         <button
                             type="button"
+                            onClick={() => {
+                                onEditId(id);
+                            }}
                             aria-label="Edit note"
-                            className="p-1.5 rounded-lg text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                                isEditing
+                                    ? "bg-indigo-600 text-white ring-2 ring-indigo-400/50"
+                                    : "text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                            }`}
                         >
                             ✏️
                         </button>
@@ -78,7 +86,6 @@ const NoteCard = ({
                     {content}
                 </p>
             </div>
-
             <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs text-zinc-400 dark:text-zinc-500">
                 <span>{createdAt}</span>
                 <span>Note</span>
