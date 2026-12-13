@@ -59,7 +59,7 @@ function App() {
     const pendingCount = pendingTask.length;
 
     return (
-        <div className="min-h-screen w-full flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pt-10 sm:pt-16 px-4 transition-colors duration-200">
+        <div className="dark min-h-screen w-full flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 pt-10 sm:pt-16 px-4 transition-colors duration-200">
             <div className="flex-1 flex flex-col w-full max-w-xl mx-auto">
                 <Header />
                 <NavBar />
