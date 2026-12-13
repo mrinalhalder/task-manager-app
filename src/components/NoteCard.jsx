@@ -1,6 +1,29 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
-const NoteCard = ({ id, title, content, category, isPinned, createdAt }) => {
+const NoteCard = ({
+    id,
+    title,
+    content,
+    category,
+    isPinned,
+    createdAt,
+    onDeleteId,
+}) => {
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    useEffect(
+        function () {
+            if (!isDeleting) return;
+
+            const time = setTimeout(() => {
+                onDeleteId(id);
+            }, 500);
+
+            return () => clearTimeout(time);
+        },
+        [isDeleting],
+    );
+
     return (
         <article className="group flex flex-col justify-between bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-300 dark:hover:border-indigo-700 rounded-2xl p-5 shadow-xs transition-all duration-150">
             <div className="space-y-2.5">
@@ -26,8 +49,13 @@ const NoteCard = ({ id, title, content, category, isPinned, createdAt }) => {
                         </button>
                         <button
                             type="button"
+                            onClick={() => setIsDeleting((prev) => !prev)}
                             aria-label="Delete note"
-                            className="p-1.5 rounded-lg text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                                isDeleting
+                                    ? "bg-rose-600 text-white"
+                                    : "text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                            }`}
                         >
                             🗑️
                         </button>

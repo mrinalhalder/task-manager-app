@@ -22,6 +22,9 @@ const NotesPage = () => {
 
         setNotes((prev) => [note, ...prev]);
     };
+    const handelDeleteNote = (id) => {
+        setNotes((prev) => prev.filter((note) => note.id !== id));
+    };
 
     return (
         <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200 px-4 py-8">
@@ -132,6 +135,7 @@ const NotesPage = () => {
                                 category={note.category}
                                 isPinned={note.isPinned}
                                 createdAt={note.createdAt}
+                                onDeleteId={handelDeleteNote}
                             />
                         ))}
                     </div>
@@ -152,4 +156,3 @@ const NotesPage = () => {
 };
 
 export default NotesPage;
-
