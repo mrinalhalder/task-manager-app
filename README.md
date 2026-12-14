@@ -1,16 +1,74 @@
-# React + Vite
+# Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, multi-page Task Manager and Notes web application built with **React**, **Vite**, **Tailwind CSS**, and **React Router**, featuring persistent `localStorage` state and deployed on **GitHub Pages**.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [https://mrinalhalder.github.io/task-manager-app/](https://mrinalhalder.github.io/task-manager-app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Task Management Views:** Navigate across dedicated views (`Home`, `Pending`, `Completed`, `Starred`, `Search`, and `Notes`) using `HashRouter`.
+- **Interactive Task Workflow:** Create, edit inline, toggle completion, star important tasks, and filter tasks effortlessly.
+- **Search & Filtering:** Live search filtering with typo/suggestion support for quick task discovery.
+- **Notes Module:**
+  - Create, read, update (edit), and delete notes.
+  - Pin important notes to keep them prioritized at the top.
+  - Synchronized edit state with composer reset on save or cancel.
+- **Persistent Storage:** Automatically saves tasks and notes in browser `localStorage` so data stays intact across reloads.
+- **Responsive UI:** Styled with Tailwind CSS for clean layouts across mobile and desktop screens.
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech Stack
+
+- **Frontend:** React (Vite)
+- **Styling:** Tailwind CSS (`@tailwindcss/vite`)
+- **Routing:** `react-router-dom` (`HashRouter`)
+- **State & Persistence:** React Hooks (`useState`, `useEffect`, custom `localStorage` hook)
+- **Deployment:** GitHub Pages (`gh-pages`)
+
+---
+
+## Getting Started Locally
+
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/mrinalhalder/task-manager-app.git](https://github.com/mrinalhalder/task-manager-app.git)
+   cd task-manager-app
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Build for production**
+   ```bash
+   npm run build
+   ```
+
+---
+
+## Deployment to GitHub Pages
+
+This project uses `gh-pages` to publish the built `dist` directory to the `gh-pages` branch:
+
+```bash
+npm run deploy
+```
+
+Make sure `base` in `vite.config.js` and `homepage` in `package.json` match your repository URL (`/task-manager-app/`).
+
+---
+
+## Future Improvements
+
+- Due dates, priorities, and category filters for tasks
+- Backend API & cloud sync support
+- AI-assisted task breakdown and smart reminders
